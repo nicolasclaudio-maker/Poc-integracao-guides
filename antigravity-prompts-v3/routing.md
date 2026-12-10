@@ -2,11 +2,12 @@
 
 O roteador minimiza cerimônia: escolha o **menor fluxo que produz evidência suficiente** (gates de risco em `00-operating-contract.md` §6).
 
-## 1. Classificação Inicial
+## 1. Classificação Inicial (Passo 0 — Risco × Terreno)
 - **Tipo:** `BUGFIX | FEATURE | REFACTOR | SECURITY | ARCHITECTURE | DOCUMENTATION | LEARNING | AUDIT`
-- **Risco:** `LOW | MEDIUM | HIGH | CRITICAL`
+- **Risco:** `LOW | MEDIUM | HIGH | CRITICAL` *(trava anti-falso-baixo-risco: tocou em schema/migration, auth/RLS, dinheiro ou contrato público externo → **nunca** é `LOW`)*
 - **Superfície:** `KNOWN_SURFACE | UNCERTAIN_SURFACE`
 - **Reversibilidade:** `EASY | MODERATE | HARD`
+- **Briefing E-T-I (opcional):** Se o usuário enviar o rascunho curto `[E] / [T] / [I]`, mapeie diretamente para drivers (`architecture`), dados/contratos (`planning`) e oráculos/falhas (`implementation`/`review`) sem cerimônia extra.
 
 ## 2. Mudança Pequena e Conhecida (`LOW`)
 Critérios: 1–3 arquivos, comportamento local, reversível, sem schema/auth/API pública/dinheiro.
@@ -16,8 +17,9 @@ session-start → implementation → verification
 - Sem arquivo de spec persistente; use mini-plano inline de 3–5 bullets marcando `[MODIFY]`/`[CREATE]`.
 
 ## 3. Feature Não Trivial (`MEDIUM` / `HIGH`)
-- Superfície incerta: `session-start → discovery → planning → implementation → review`
-- Superfície conhecida: `session-start → planning → implementation → review`
+- Superfície conhecida (`E → T → I`): `session-start → planning → implementation → review`
+- Superfície incerta resolúvel por leitura: `session-start → discovery → planning → implementation → review`
+- Terreno nebuloso com limite físico desconhecido (`Spike → Descarta → E → T → I`): `session-start → discovery (Spike isolado) → descartar código do Spike (preservar só fatos OBSERVED) → planning → implementation → review`
 - Crie `specs/<task>/task.md` via `scripts/new-task.py <id>`. Em `HIGH`, pare em `HUMAN_GATE` antes de mutação irreversível.
 
 ## 4. Bugfix

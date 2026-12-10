@@ -19,12 +19,12 @@ Read-only em produção. Pode criar/editar artefatos da tarefa.
 
 ### 1. Reafirme contrato
 
-Resuma:
+Resuma (aproveitando o rascunho **E-T-I** se o usuário forneceu `[E]` dono/força dominante, `[T]` dados/constraints/contrato e `[I]` física/falhas/observabilidade):
 
 - outcome;
 - acceptance criteria;
 - non-goals;
-- invariantes;
+- invariantes (incluindo o que o banco garante declarativamente e rastro operacional em falhas);
 - risco.
 
 Não reescreva toda a spec.

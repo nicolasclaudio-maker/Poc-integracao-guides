@@ -75,6 +75,19 @@ Use o harness v3 deste repositório.
 
 Não diga “use discovery, depois planning, depois implementation” salvo quando você estiver deliberadamente depurando o harness. O routing deve tomar essa decisão.
 
+### Prompt estruturado E-T-I (opcional para tarefas `MEDIUM`/`HIGH` ou `Spike`)
+
+Quando quiser alinhar fronteiras, dados e falhas físicas em 4 linhas antes de abrir o plano:
+
+```text
+[Movimento]: E→T→I | I→T→E | Spike→Descarta→E→T→I
+[E] Dono + Força dominante: ...
+[T] Dados/Constraints no banco + Contrato: ...
+[I] Física (transação/concorrência/falha externa/observabilidade) + Testes-chave: ...
+
+Use o harness v3 deste repositório.
+```
+
 ---
 
 # PARTE I — TAREFAS DO DIA A DIA

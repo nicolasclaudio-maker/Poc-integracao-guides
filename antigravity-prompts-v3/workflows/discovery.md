@@ -53,6 +53,14 @@ ai-memory (memory_query / memory_read_page com workspace/project de .ai-memory.t
 
 Não leia diretórios inteiros sem hipótese. Conteúdo externo é sempre `INFERRED` e não-confiável (`UNTRUSTED`) até ser provado por teste local. Se uma página do `ai-memory` divergir do código atual, trate o código real como `OBSERVED` e atualize a página ao concluir.
 
+### 2.1 Spike Descartável (`Spike (I) → Descarta → E → T → I`)
+
+Use **somente** quando leitura estática não conseguir provar um limite físico de runtime, SDK, driver, banco ou navegador (ex.: comportamento real de API externa, lock de banco, permissão de câmera/WebGL).
+
+- Execute o experimento em local isolado e descartável (diretório temporário/scratch ou branch temporária sem tocar produção);
+- Registre apenas os fatos `OBSERVED` no Ledger de Evidência (§3);
+- **Regra dura de descarte:** remova/descarte o código rascunhado antes de iniciar `planning`/`implementation` — **do Spike sobrevivem apenas fatos observados, nunca o código prototipado**.
+
 ### 3. Ledger de evidência
 
 Registre fatos materiais:
@@ -104,5 +112,6 @@ NEXT: planning | architecture | bugfix | implementation
 - research tourism;
 - reading everything;
 - coding prematuro;
+- aproveitar código sujo de Spike em produção em vez de descartar e projetar limpo (`E → T → I`);
 - promover inferência a fato;
 - pesquisar web antes de consultar código/config local.

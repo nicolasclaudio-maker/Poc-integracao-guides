@@ -10,6 +10,11 @@
 ## 1. Intent & Desired Outcome
 - **Problem:** Qual problema observável ou necessidade de negócio existe?
 - **Desired Outcome:** Que comportamento observável passa a ser verdade após a conclusão?
+- **E-T-I Pocket Brief (opcional — `MEDIUM`/`HIGH`):**
+  - `[Movimento]`: `E→T→I` | `I→T→E` | `Spike→Descarta→E→T→I`
+  - `[E]` Dono + Força Dominante: ...
+  - `[T]` Dados/Constraints + Contrato: ...
+  - `[I]` Física/Falhas/Observabilidade + Testes-chave: ...
 
 ---
 

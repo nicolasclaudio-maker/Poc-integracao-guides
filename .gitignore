@@ -35,4 +35,6 @@ logs/
 uploads/
 backups/
 chrome-profile/
+test-results/
+playwright-report/
 .DS_Store

@@ -67,7 +67,8 @@ Evite:
 - guard que apenas silencia erro sem resolver origem;
 - retries ilimitados;
 - `any`/ignore para ocultar problema;
-- mudanças simultâneas em várias hipóteses.
+- mudanças simultâneas em várias hipóteses;
+- **espiral de remendos em `I`:** se a correção exigir **2+ remendos locais seguidos** em implementação (`I`), pare e escale para `planning` (§7) — o defeito provavelmente está no contrato/estado (`T`) ou na fronteira (`E`).
 
 ## 6. Verificação
 

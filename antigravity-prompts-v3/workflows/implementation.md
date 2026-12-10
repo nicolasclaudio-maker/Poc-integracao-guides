@@ -57,14 +57,16 @@ Se falhar:
 - capture erro;
 - diagnostique;
 - corrija dentro do escopo;
-- não avance com base em “provavelmente está certo”.
+- não avance com base em “provavelmente está certo”;
+- **Regra de Escalada de Lente (`I → T/E`):** se exigir **2+ remendos/gambiarras locais seguidos** em `I` apenas para manter o fluxo de pé, **pare de remendar `I`** — retorne `INVALIDATED` ou `NEEDS_DECISION` e reavalie modelagem de dados/estado/contrato (`T`) ou fronteira do módulo (`E`).
 
-### 5. Poda Pós-Verde (Refactor-to-Delete)
+### 5. Poda Pós-Verde (Refactor-to-Delete) & Olhar Reverso
 
-Com o oracle focal verde — e **antes** de declarar `COMPLETE` ou abrir review — faça uma passada exclusivamente subtrativa sobre `git diff`:
+Com o oracle focal verde — e **antes** de declarar `COMPLETE` ou abrir review — faça uma passada exclusivamente subtrativa e de checagem externa sobre `git diff`:
 
 - remova código morto, imports/variáveis órfãs, estados derivados redundantes, fallbacks/guards impossíveis pelos tipos/schema e abstrações de uso único introduzidas na sessão;
-- preserve estritamente o comportamento observável e **nunca** enfraqueça asserções de teste (`00-operating-contract.md` §10);
+- aplique o **Olhar Reverso (1 min)**: nenhuma regra de negócio vazou para borda (Controller/UI), integridade preservada sob concorrência/falha parcial com rastro observável sem PII, restrição principal respeitada e fluxo legível em 6 meses sem camadas inúteis;
+- preserve estritamente o comportamento observável e **nunca** enfraqueça asserções de teste (`00-operating-contract.md` §7);
 - se qualquer linha for podada, re-execute imediatamente o oracle focal e typecheck antes de avançar.
 
 ### 6. Atualize estado

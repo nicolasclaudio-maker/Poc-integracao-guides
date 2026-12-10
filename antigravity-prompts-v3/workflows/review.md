@@ -53,6 +53,7 @@ Para cada risco material:
 7. contratos antigos continuam válidos?
 8. sobrou ruído pós-implementação sem poda (arquivo novo injustificado, helper/hook/wrapper de call-site único, estado redundante ou fallback para condição impossível)?
 9. em mudança de banco, há SQL procedural (`PL/pgSQL`, `FUNCTION`/RPC, `TRIGGER`, `DO $$` ou backfill imperativo) sem aprovação registrada em `HUMAN_GATE` ou substituível por DDL declarativo (`CHECK`/`UNIQUE`/`FK`/`INDEX`)?
+10. **(Olhar Reverso E-T-I)** alguma regra de negócio vazou para borda (Controller/UI), a força dominante original foi violada, falta sinal observável sem PII para diagnosticar falhas reais, ou o fluxo ficou obscuro para manutenção em 6 meses?
 
 ## 4. Evidência
 
