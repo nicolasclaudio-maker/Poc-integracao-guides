@@ -38,10 +38,34 @@ test('catalog contains all 13 unique integration guides with valid steps', () =>
 })
 
 test('declared media files follow /guides/<slug>/ convention and exist in public/', () => {
+  const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/
   for (const guide of INTEGRATION_GUIDES) {
     const prefix = `/guides/${guide.slug}/`
     for (const step of guide.steps) {
       if (!step.media) continue
+      if (step.media.kind === 'youtube') {
+        assert.match(
+          step.media.videoId,
+          YOUTUBE_ID_RE,
+          `Invalid YouTube videoId "${step.media.videoId}" in ${guide.slug}/${step.id}`,
+        )
+        assert.ok(
+          step.media.title.trim().length > 0,
+          `YouTube media title must not be empty in ${guide.slug}/${step.id}`,
+        )
+        continue
+      }
+      if (step.media.kind === 'link') {
+        assert.ok(
+          step.media.href.startsWith('https://'),
+          `External link href "${step.media.href}" must use https:// in ${guide.slug}/${step.id}`,
+        )
+        assert.ok(
+          step.media.label.trim().length > 0,
+          `External link label must not be empty in ${guide.slug}/${step.id}`,
+        )
+        continue
+      }
       assert.ok(
         step.media.src.startsWith(prefix),
         `Media src "${step.media.src}" must start with "${prefix}"`,

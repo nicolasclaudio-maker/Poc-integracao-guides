@@ -16,16 +16,31 @@ export const imovelwebGuide: IntegrationGuide = {
       title: 'Copie a URL XML OpenNavent na Lumenimob',
       body: 'Na seção **Integrações → Portais**, localize o card **ImovelWeb** e clique em **Copiar URL do Feed**.',
       field: 'imovelweb-feed-url',
+      media: {
+        kind: 'image',
+        src: '/guides/imovelweb/copiar-feed-imovelweb.webp',
+        alt: 'Modal ImovelWeb destacando código do portal e Feed XML',
+      },
     },
     {
       id: 'solicitar-integracao-imovelweb',
       title: 'Informe a URL no painel ou suporte do ImovelWeb',
       body: 'No painel do **ImovelWeb**, abra **Integrações → Integrador XML** (ou solicite ao seu executivo de contas) e informe a URL copiada indicando o padrão **OpenNavent**.',
+      media: {
+        kind: 'youtube',
+        videoId: '_Z15wYTeSN4',
+        title: 'Como efetuar a integração com o Portal ImovelWeb',
+      },
     },
     {
       id: 'conferir-leads',
       title: 'Confirme o recebimento de imóveis e leads',
       body: 'Após a liberação pelo ImovelWeb, os anúncios são atualizados automaticamente a cada ciclo e os leads entram diretamente no funil da Lumenimob.',
+      media: {
+        kind: 'image',
+        src: '/guides/imovelweb/conferir-leads.webp',
+        alt: 'Webhook de recebimento automático de leads do ImovelWeb',
+      },
     },
   ],
   troubleshooting: [

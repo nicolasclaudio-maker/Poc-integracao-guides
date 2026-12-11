@@ -16,16 +16,32 @@ export const googleAgendaGuide: IntegrationGuide = {
       title: 'Clique em Conectar com Google na aba Agenda',
       body: 'Acesse **Configurações → Agenda** e clique em **Conectar Google Agenda**. Uma janela oficial de login do Google será aberta.',
       field: 'google-calendar-oauth',
+      media: {
+        kind: 'image',
+        src: '/guides/google-agenda/iniciar-conexao-google.webp',
+        alt: 'Botão Conectar Google Agenda na aba Agenda da Lumenimob',
+      },
     },
     {
       id: 'conceder-permissao-agenda',
       title: 'Selecione a conta e aceite a permissão de eventos',
       body: 'Escolha o e-mail corporativo desejado e marque a caixa de permissão para **gerenciar eventos da agenda**. Depois, clique em **Continuar**.',
+      media: {
+        kind: 'youtube',
+        videoId: '5uByb61kris',
+        title:
+          'Usando o Google Agenda e habilitando credenciais para acesso ao Google Calendar API',
+      },
     },
     {
       id: 'escolher-calendario',
       title: 'Selecione o calendário padrão de visitas',
       body: 'De volta à Lumenimob, escolha qual calendário receberá as visitas (por padrão, **Principal**) e clique em **Salvar**.',
+      media: {
+        kind: 'image',
+        src: '/guides/google-agenda/escolher-calendario.webp',
+        alt: 'Google Agenda conectado e link iCal na aba Agenda',
+      },
     },
   ],
   troubleshooting: [

@@ -154,6 +154,71 @@ export function GuideStepMedia({
     )
   }
 
+  if (media.kind === 'youtube') {
+    const startParam =
+      media.startSeconds && media.startSeconds > 0
+        ? `&start=${Math.floor(media.startSeconds)}`
+        : ''
+    const embedSrc = `https://www.youtube-nocookie.com/embed/${media.videoId}?rel=0${startParam}`
+    const watchUrl = `https://www.youtube.com/watch?v=${media.videoId}${
+      media.startSeconds && media.startSeconds > 0
+        ? `&t=${Math.floor(media.startSeconds)}s`
+        : ''
+    }`
+
+    return (
+      <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-black">
+        <div
+          className={cn(
+            'relative aspect-video w-full',
+            expanded ? 'max-h-[60vh]' : 'max-h-72',
+          )}
+        >
+          <iframe
+            src={embedSrc}
+            title={media.title}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            className="h-full w-full border-0"
+          />
+        </div>
+        <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs text-[var(--fg-muted)]">
+          <span className="truncate">{media.title}</span>
+          <a
+            href={watchUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex shrink-0 items-center gap-1 font-medium text-[var(--accent-fg)] hover:underline"
+          >
+            Abrir no YouTube
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
+      </div>
+    )
+  }
+
+  if (media.kind === 'link') {
+    return (
+      <div className="flex flex-col items-start justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 sm:flex-row sm:items-center">
+        <div className="space-y-1">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-fg)]">
+            Material oficial de referência
+          </p>
+          <p className="text-sm text-[var(--fg-muted)]">{media.description}</p>
+        </div>
+        <Button variant="outline" size="sm" asChild className="shrink-0">
+          <a href={media.href} target="_blank" rel="noreferrer">
+            {media.label}
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </Button>
+      </div>
+    )
+  }
+
   return (
     <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)]">
       {/* eslint-disable-next-line @next/next/no-img-element */}

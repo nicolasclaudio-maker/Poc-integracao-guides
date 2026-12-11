@@ -17,12 +17,24 @@ export const smtpGuide: IntegrationGuide = {
       title: 'Informe o Servidor SMTP e a Porta',
       body: 'Preencha o **Servidor SMTP** e a **Porta** do seu provedor. Exemplos comuns: Google Workspace usa **smtp.gmail.com** na porta **587** (TLS); Microsoft 365 usa **smtp.office365.com** na porta **587**.',
       field: 'smtp-host',
+      media: {
+        kind: 'video',
+        src: '/guides/smtp/identificar-host-porta.webm',
+        poster: '/guides/smtp/identificar-host-porta.jpg',
+        alt: 'Preenchendo servidor SMTP e porta 587 na Lumenimob',
+      },
     },
     {
       id: 'gerar-senha-de-app',
       title: 'Gere uma Senha de App (Google / Microsoft)',
       body: 'Acesse a página de **Segurança** da sua conta Google/Microsoft, abra **Senhas de app**, crie uma senha chamada **Lumenimob** e copie o código de 16 caracteres gerado.',
       field: 'smtp-pass',
+      media: {
+        kind: 'video',
+        src: '/guides/smtp/gerar-senha-de-app.webm',
+        poster: '/guides/smtp/gerar-senha-de-app.jpg',
+        alt: 'Verificação em duas etapas na Conta Google para gerar Senha de App',
+      },
       warning:
         'A senha normal da sua conta Google não funciona no SMTP. É obrigatório usar uma Senha de App.',
     },
@@ -31,6 +43,12 @@ export const smtpGuide: IntegrationGuide = {
       title: 'Informe o e-mail remetente e envie um teste',
       body: 'Preencha o **Usuário SMTP** com o endereço completo do remetente, cole a Senha de App no campo **Senha**, salve e clique em **Enviar e-mail de teste**.',
       field: 'smtp-user',
+      media: {
+        kind: 'video',
+        src: '/guides/smtp/preencher-usuario-e-testar.webm',
+        poster: '/guides/smtp/preencher-usuario-e-testar.jpg',
+        alt: 'Preenchendo usuário, senha de app e salvando SMTP na Lumenimob',
+      },
     },
   ],
   troubleshooting: [

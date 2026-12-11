@@ -16,12 +16,22 @@ export const webhookGuide: IntegrationGuide = {
       title: 'Informe a URL do Webhook (HTTPS)',
       body: 'Na aba **Configurações → Avançado**, preencha a **URL do Webhook** do seu fluxo (deve começar com **https://**).',
       field: 'webhook-url',
+      media: {
+        kind: 'image',
+        src: '/guides/webhook/definir-url-destino.webp',
+        alt: 'Campo URL do Webhook na aba Avançado',
+      },
     },
     {
       id: 'configurar-segredo-assinatura',
       title: 'Configure o Secret (HMAC)',
       body: 'Defina um **Secret (HMAC)** para validar o cabeçalho **X-Webhook-Signature** no seu servidor e garantir a autenticidade dos eventos enviados pela Lumenimob.',
       field: 'webhook-secret',
+      media: {
+        kind: 'image',
+        src: '/guides/webhook/configurar-segredo-assinatura.webp',
+        alt: 'Campo Secret HMAC e cabeçalho X-Webhook-Signature',
+      },
       warning:
         'Responda com status HTTP 2xx em até 5 segundos para evitar retentativas desnecessárias.',
     },

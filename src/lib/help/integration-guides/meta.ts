@@ -17,18 +17,36 @@ export const metaGuide: IntegrationGuide = {
       title: 'Copie o Page ID da sua Página do Facebook',
       body: 'No Facebook, acesse **Configurações da Página → Transparência → ID da página** e cole o número em **Page ID** no modal do **Facebook Marketplace** em Configurações → Integrações.',
       field: 'meta-page-id',
+      media: {
+        kind: 'video',
+        src: '/guides/meta/localizar-page-id.webm',
+        poster: '/guides/meta/localizar-page-id.jpg',
+        alt: 'Localizando o Page ID no Meta Business Suite',
+      },
     },
     {
       id: 'configurar-catalogo-feed',
       title: 'Cadastre o Feed XML no Catálogo de Imóveis da Meta',
       body: 'No **Gerenciador de Comércio da Meta**, crie um catálogo do tipo **Imóveis**, informe a URL do **Feed XML** da Lumenimob com atualização diária e copie o **Catalog ID**.',
       field: 'meta-catalog-id',
+      media: {
+        kind: 'video',
+        src: '/guides/meta/configurar-catalogo-feed.webm',
+        poster: '/guides/meta/configurar-catalogo-feed.jpg',
+        alt: 'Localizando o Catalog ID na aba Catálogos do Meta Business Suite',
+      },
     },
     {
       id: 'configurar-lead-ads',
       title: 'Configure Access Token, Verify Token e Webhook de Leads',
       body: 'No **Facebook App → Webhooks → Leadgen**, cadastre a URL **/api/leads/facebook**, informe um **Verify Token** idêntico ao da Lumenimob e cole o **Access Token** permanente.',
       field: 'meta-access-token',
+      media: {
+        kind: 'video',
+        src: '/guides/meta/configurar-lead-ads.webm',
+        poster: '/guides/meta/configurar-lead-ads.jpg',
+        alt: 'Preenchendo Access Token, Verify Token e copiando Webhook de Leads na Lumenimob',
+      },
       warning:
         'Evite usar tokens temporários do Graph API Explorer, pois expiram em poucas horas.',
     },

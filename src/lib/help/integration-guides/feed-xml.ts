@@ -16,11 +16,21 @@ export const feedXmlGuide: IntegrationGuide = {
       title: 'Copie o link do Feed XML em Distribuição',
       body: 'Acesse **Distribuição → Feed XML**, escolha o formato compatível com o portal (**VRSync** ou **OpenNavent**) e clique em **Copiar URL**.',
       field: 'feed-xml-url',
+      media: {
+        kind: 'image',
+        src: '/guides/feed-xml/copiar-link-feed.webp',
+        alt: 'Tela Distribuição destacando a URL do Feed XML geral',
+      },
     },
     {
       id: 'enviar-ao-portal',
       title: 'Cadastre a URL no portal destino',
       body: 'Cole o link no painel de importação do portal parceiro. A Lumenimob atualiza o XML automaticamente sempre que um imóvel é criado, editado ou inativado.',
+      media: {
+        kind: 'image',
+        src: '/guides/feed-xml/enviar-ao-portal.webp',
+        alt: 'URLs específicas por portal na tela Distribuição',
+      },
     },
   ],
   troubleshooting: [

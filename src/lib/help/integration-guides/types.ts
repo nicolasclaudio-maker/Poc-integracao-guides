@@ -16,6 +16,8 @@ export type GuideSlug =
 export type GuideMedia =
   | { kind: 'video'; src: string; poster: string; alt: string }
   | { kind: 'image'; src: string; alt: string }
+  | { kind: 'youtube'; videoId: string; title: string; startSeconds?: number }
+  | { kind: 'link'; href: string; label: string; description: string }
 
 export interface GuideStep {
   id: string
