@@ -1,6 +1,6 @@
 # Skill — Learning / Codebase Walkthrough
 
-Use somente quando o objetivo é aprender/compreender, não implementar autonomamente.
+Use somente quando o objetivo for aprender/compreender, ou quando o usuário pedir aprofundamento pedagógico após um `DIFF_BRIEF` (`workflows/implementation.md` §8). Nunca substitua o `DIFF_BRIEF` curto por uma aula longa em mudanças `LOW`.
 
 ## Modos
 

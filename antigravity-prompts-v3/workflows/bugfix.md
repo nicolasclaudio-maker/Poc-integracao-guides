@@ -77,7 +77,8 @@ Depois da correção:
 1. repita a evidência de baseline;
 2. prove GREEN ou ausência do mecanismo;
 3. rode regressão proporcional;
-4. inspecione diff.
+4. inspecione diff;
+5. produza o **Briefing Contrastivo Pós-Diff** proporcional ao risco (`workflows/implementation.md` §8: fluxo `arquivo:linha`, alternativa descartada e pontos frágeis do diff; omitindo-o ao acionar `INDEPENDENT_VERIFIER`).
 
 ## 7. Quando chamar planning
 
@@ -117,6 +118,7 @@ SYMPTOM:
 BASELINE_EVIDENCE:
 FIX:
 POST_FIX_EVIDENCE:
+DIFF_BRIEF:
 REGRESSION:
 RESIDUAL_RISK:
 ```

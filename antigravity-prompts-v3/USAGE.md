@@ -88,6 +88,12 @@ Quando quiser alinhar fronteiras, dados e falhas físicas em 4 linhas antes de a
 Use o harness v3 deste repositório.
 ```
 
+### Briefing Contrastivo Pós-Diff & Aprofundamento Pedagógico
+
+Ao concluir alterações `MEDIUM` / `HIGH` / `CRITICAL`, o agente entrega automaticamente um `DIFF_BRIEF` curto (*fluxo `arquivo:linha`, decisão vs. alternativa descartada, pontos frágeis para caçar bugs no review e, em `HIGH`/`CRITICAL`, 1 pergunta de verificação ativa*). Em mudanças `LOW`, entrega apenas 2–3 linhas diretas. Se quiser uma aula completa sobre um trecho específico, peça:
+
+> `"Explique em profundidade a mudança em <arquivo/símbolo>."` *(aciona `skills/learning/SKILL.md` sob demanda)*
+
 ---
 
 # PARTE I — TAREFAS DO DIA A DIA

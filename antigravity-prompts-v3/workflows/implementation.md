@@ -81,6 +81,19 @@ Para tarefa persistente:
 
 Ao concluir todas as unidades, aplique `policies/verification.md`.
 
+### 8. Briefing Contrastivo Pós-Diff (Anti-*Comprehension Debt*)
+
+Proporcional ao risco — objetivo: acelerar o review humano e evitar *automation bias* sem inflar contexto:
+
+- **`LOW`:** 2–3 linhas diretas (*o quê mudou + por quê*, sem aula).
+- **`MEDIUM` / `HIGH` / `CRITICAL`:** entregue um `DIFF_BRIEF` curto e verificável (nunca narrativa auto-elogiosa):
+  1. **Fluxo real (`arquivo:linha`):** `entrada → regra/estado → persistência/efeito colateral`;
+  2. **Decisão contrastiva:** alternativa óbvia descartada e o que aceitamos perder;
+  3. **Onde caçar bugs no review (*Skeptic Pointers*):** os 1–3 pontos mais frágeis do diff (borda, concorrência, rollback, boundary);
+  4. **Checagem ativa (somente `HIGH`/`CRITICAL`):** 1 pergunta curta sobre invariante ou falha para o revisor validar mentalmente antes do merge.
+- **Isolamento de revisão cega:** nunca passe o `DIFF_BRIEF` ao `INDEPENDENT_VERIFIER` (`workflows/review.md` §5).
+- **Aprofundamento sob demanda:** se o usuário pedir explicação pedagógica detalhada de um trecho, ative `skills/learning/SKILL.md` (`EXPLAIN` / `CODE_WALKTHROUGH`).
+
 ## Saída
 
 ```text
@@ -89,6 +102,7 @@ UNIT:
 CHANGED:
 EVIDENCE:
 DIFF_SCOPE:
+DIFF_BRIEF:
 RESIDUAL_RISK:
 NEXT:
 ```
